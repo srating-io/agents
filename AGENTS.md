@@ -1,8 +1,8 @@
 # srating.io agents — entry point
 
-Shared rules, skills and project docs for srating.io repos, mounted as a submodule at `.agents/`,
-or at `.agents/shared/` in a repo that keeps its own agent docs in `.agents/`. Paths are relative
-to this file. Read only what the task in front of you needs.
+Shared rules, skills and project docs for srating.io repos, mounted as a submodule at `.agents/`
+in each one. A repo with docs of its own keeps them in `.agents-local/`. Paths are relative to
+this file. Read only what the task in front of you needs.
 
 ## Always
 - Before editing any file, settle how the work is done: [plan](skills/plan/SKILL.md). The default
@@ -31,7 +31,7 @@ to this file. Read only what the task in front of you needs.
 Open the overview for the repo you are in. It holds the commands, layout and rules, and links that
 project's architecture and conventions. Read its gotchas before touching what they name, and
 another project's docs when your change crosses into it. A repo not listed here keeps its docs in
-its own `.agents/` folder, and its `AGENTS.md` lists them.
+`.agents-local/`, and its `AGENTS.md` lists them.
 
 | Repo | What it is | Read |
 | --- | --- | --- |

@@ -14,11 +14,10 @@ projects/      one folder per repo: overview.md, plus its architecture, conventi
 An agent reads `AGENTS.md`, then only the file its task needs. Nothing else is loaded.
 
 ## Mounting it in a repo
-Do this on a branch, in a worktree, like any other change.
+Settle how the change is made first: [plan](skills/plan/SKILL.md).
 
-1. Remove the repo's own `.agents/` docs if they already live under `projects/<repo>/` here. A
-   repo that keeps its own docs leaves `.agents/` in place and mounts this at `.agents/shared/`
-   instead; use that path in every step below.
+1. Clear `.agents/`. Docs that already live under `projects/<repo>/` here are removed; docs a
+   repo keeps for itself move to `.agents-local/` (`git mv` where tracked).
    ```sh
    git rm -r .agents          # where tracked; delete the folder where it is not
    ```
@@ -27,22 +26,28 @@ Do this on a branch, in a worktree, like any other change.
    git submodule add <url> .agents
    ```
 3. Replace the repo's `AGENTS.md` with the pointer. In `gui` and `srating.io-docs`, keep the
-   `nextjs-agent-rules` block below it, because `next dev` writes it back.
+   `nextjs-agent-rules` block where it was, because `next dev` writes it back.
    ```markdown
-   # <repo>
-   Read `.agents/AGENTS.md` before doing anything, then `.agents/projects/<repo>/overview.md`.
-   If `.agents/` is empty, run `git submodule update --init .agents`; inside a worktree, read it
-   from the main checkout instead.
+   # AGENTS.md — <repo>
+
+   Everything an agent needs for this repo lives in the `.agents/` submodule
+   (github.com/srating-io/agents).
+
+   1. Read `.agents/AGENTS.md`: the always-on rules, then a skill by task.
+   2. Then `.agents/projects/<repo>/overview.md`: this repo's commands, layout and rules.
+
+   If `.agents/` is empty, run `git submodule update --init .agents`. Inside a worktree it is always
+   empty; read the main checkout's copy instead.
    ```
-   A repo that keeps its own docs points at `.agents/shared/AGENTS.md` and lists its own files
-   below the pointer.
+   A repo with `.agents-local/` keeps its own commands, layout and rules in `AGENTS.md`, under a
+   short pointer to `.agents/AGENTS.md`, and links its `.agents-local/` files there.
 4. Commit: `chore: mount shared agents submodule`.
 
 A fresh clone needs `git submodule update --init`. When a repo that mounts this is itself embedded
 as a submodule elsewhere, a second, empty copy appears under it there. Leave it empty; the outer
 repo's copy is the one in use.
 
-This repo is public. Docs about a private repo live in that repo's own `.agents/`, and nothing
+This repo is public. Docs about a private repo live in that repo's `.agents-local/`, and nothing
 here names one.
 
 ## Changing a rule, a doc or a skill

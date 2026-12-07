@@ -14,7 +14,6 @@ From inside the worktree being checked:
 ```sh
 node <main checkout>/.agents/skills/typecheck/scripts/typecheck.mjs
 ```
-`.agents/shared/skills/...` where the repo mounts this there.
 - exit 0: nothing new. exit 1: the printed errors are yours; fix them. exit 2: it could not run.
 - `--base <branch>` compares with another base, such as the unmerged branch you continued.
 - `--no-baseline` lists every error in the changed files instead.

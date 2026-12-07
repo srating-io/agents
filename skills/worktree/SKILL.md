@@ -8,8 +8,7 @@ description: Creates an isolated git worktree on a new local branch before any c
 When the [plan](../plan/SKILL.md) chose a worktree, every edit happens in it, so the user's own
 checkout is never touched. The script
 does the fiddly parts. Run it from the repo's **main checkout**; in a repo that mounts this one
-the path is `.agents/skills/worktree/scripts/worktree.mjs` (`.agents/shared/skills/...` where it is
-mounted there).
+the path is `.agents/skills/worktree/scripts/worktree.mjs`.
 
 ## Create
 1. Pick the branch name: [branch](../branch/SKILL.md).

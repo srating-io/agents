@@ -15,7 +15,7 @@ production. Stub the data layer instead, or render the piece in isolation.
 | a gui helper across many inputs | [references/gui-helper.md](references/gui-helper.md) |
 | a gui component on screen | [references/gui-harness-page.md](references/gui-harness-page.md) |
 | Linux-only code such as `/proc` | [references/wsl-linux.md](references/wsl-linux.md) |
-| anything else | the repo's own `.agents/testing.md`, which lists its targets |
+| anything else | the repo's own `.agents-local/testing.md`, which lists its targets |
 
 ## Rules
 - Keep harnesses in a temp dir, or delete them before committing. They are checks, not deliverables.
