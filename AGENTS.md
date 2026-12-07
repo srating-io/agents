@@ -13,6 +13,8 @@ to this file. Read only what the task in front of you needs.
 - Comments are 1 or 2 lines and say why, not what. Delete one that restates the code; go longer
   only for something critical the code cannot convey.
 - American spelling: color, not colour.
+- After a task ships a big user-facing feature, offer a blog post:
+  [feature-post](skills/feature-post/SKILL.md). Ask once; the user decides.
 
 ## By task
 | Before you | Read |
@@ -24,6 +26,7 @@ to this file. Read only what the task in front of you needs.
 | call a TypeScript change done | [skills/typecheck/SKILL.md](skills/typecheck/SKILL.md) |
 | run a component, helper or script to prove a change | [skills/verify-without-db/SKILL.md](skills/verify-without-db/SKILL.md) |
 | change more than one repo or a shared package | [skills/cross-repo-release/SKILL.md](skills/cross-repo-release/SKILL.md) |
+| finish a feature users will see, or write a blog post | [skills/feature-post/SKILL.md](skills/feature-post/SKILL.md) |
 | script a file edit, or trust a shell's output | [conventions/windows-shell.md](conventions/windows-shell.md) |
 | change anything in this folder | [README.md](README.md) |
 
