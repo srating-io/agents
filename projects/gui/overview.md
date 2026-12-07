@@ -42,6 +42,10 @@
 - Typed hooks in `redux/hooks.ts`: `useAppDispatch`, `useAppSelector`, `useAppStore`
 - **Adding a new slice requires also updating `LayoutWrapper` useEffect** (comment in `redux/store.ts:26`)
 
+## Blog
+- Posts are markdown in `blog/<slug>.md`, served at `/blog/<slug>` through `lib/blog.ts`. It is
+  also the public changelog; write one with [feature-post](../../skills/feature-post/SKILL.md).
+
 ## Path Aliases
 `@/components/*`, `@/redux/*`, `@/lib/*`, `@/contexts/*`, `@/app/*`, `@/types/*`
 

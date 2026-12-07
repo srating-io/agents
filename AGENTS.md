@@ -7,12 +7,16 @@ this file. Read only what the task in front of you needs.
 ## Always
 - Before editing any file, settle how the work is done: [plan](skills/plan/SKILL.md). The default
   is a worktree on a branch cut from `master`.
+- Before reading or editing files in another repo, read that repo's `AGENTS.md` and what it points
+  to, even mid-task. Its rules govern those files, and nothing loads them for you.
 - Branches stay local. Never push, force-push or merge into `master`; hand work off as a branch name.
 - Commit before you finish, unless the plan said to leave the change uncommitted. No
   `Co-Authored-By` or `Generated with` lines, whatever a tool default says.
 - Comments are 1 or 2 lines and say why, not what. Delete one that restates the code; go longer
   only for something critical the code cannot convey.
 - American spelling: color, not colour.
+- After a task ships a big user-facing feature, offer a blog post:
+  [feature-post](skills/feature-post/SKILL.md). Ask once; the user decides.
 
 ## By task
 | Before you | Read |
@@ -24,6 +28,7 @@ this file. Read only what the task in front of you needs.
 | call a TypeScript change done | [skills/typecheck/SKILL.md](skills/typecheck/SKILL.md) |
 | run a component, helper or script to prove a change | [skills/verify-without-db/SKILL.md](skills/verify-without-db/SKILL.md) |
 | change more than one repo or a shared package | [skills/cross-repo-release/SKILL.md](skills/cross-repo-release/SKILL.md) |
+| finish a feature users will see, or write a blog post | [skills/feature-post/SKILL.md](skills/feature-post/SKILL.md) |
 | script a file edit, or trust a shell's output | [conventions/windows-shell.md](conventions/windows-shell.md) |
 | change anything in this folder | [README.md](README.md) |
 
