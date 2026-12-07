@@ -7,6 +7,8 @@ to this file. Read only what the task in front of you needs.
 ## Always
 - Before editing any file, settle how the work is done: [plan](skills/plan/SKILL.md). The default
   is a worktree on a branch cut from `master`.
+- Before reading or editing files in another repo, read that repo's `AGENTS.md` and what it points
+  to, even mid-task. Its rules govern those files, and nothing loads them for you.
 - Branches stay local. Never push, force-push or merge into `master`; hand work off as a branch name.
 - Commit before you finish, unless the plan said to leave the change uncommitted. No
   `Co-Authored-By` or `Generated with` lines, whatever a tool default says.
@@ -32,9 +34,9 @@ to this file. Read only what the task in front of you needs.
 
 ## By project
 Open the overview for the repo you are in. It holds the commands, layout and rules, and links that
-project's architecture and conventions. Read its gotchas before touching what they name, and
-another project's docs when your change crosses into it. A repo not listed here keeps its docs in
-its own `.agents/` folder, and its `AGENTS.md` lists them.
+project's architecture and conventions. Read its gotchas before touching what they name. When a
+change crosses into another repo, read that repo's overview too before its first edit. A repo not
+listed here keeps its docs in its own `.agents/` folder, and its `AGENTS.md` lists them.
 
 | Repo | What it is | Read |
 | --- | --- | --- |
