@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const TYPES = ['feat', 'fix', 'perf', 'refactor', 'style', 'test', 'docs', 'chore', 'build', 'ci', 'revert'];
-const CONFIG_FILE = /^(\.env(\..+)?|configuration\.(ts|js|py))$/;
+const CONFIG_FILE = /^(\.env(\..+)?|configuration\.(ts|js|py|json))$/;
 const NEXT_MARKER = 'nextjs-agent-rules';
 
 export class Refusal extends Error {}
