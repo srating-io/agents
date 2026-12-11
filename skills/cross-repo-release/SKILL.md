@@ -32,14 +32,20 @@ unpublished change. Expect exactly one error per new call site, such as
   `git checkout -- src/index.ts`.
 
 ## Submodule pointers
-1. Edit a submodule through the [worktree](../worktree/SKILL.md) script's `--submodule <path>`.
+1. Edit a submodule through the [worktree](../worktree/SKILL.md) script's `--submodule <path>`,
+   for the one clone you edit only: it creates the branch there.
 2. Move the pointer in the parent worktree: `git add <path>` with the nested worktree in place,
    or, for an empty folder, `git update-index --cacheinfo 160000,<sha>,<path>` and recreate the
    empty folder afterwards.
-3. Separate clones of one repo do not share branches. Copy one across without touching the other
-   working tree: `git -C <other> fetch <path to the first> <branch>:<branch>`.
+3. When one repo is embedded in several places, each is a separate clone. The branch lives only in
+   the clone you edited; never create it in another, or the user deletes it once per clone. The
+   other parents need only the sha: `update-index --cacheinfo` needs no objects in that clone. To
+   build or run it there first, check it out detached:
+   `git -C <other> fetch <edited clone> <branch>`, then
+   `git -C <other> worktree add --detach <parent worktree>/<path> FETCH_HEAD`.
 4. A pointer may only name a pushed commit. Until the user pushes the submodule's branch, the
-   pointer commits resolve nowhere else; say so in the handoff.
+   pointer commits resolve nowhere else; say so in the handoff, naming the one clone to push from.
+   The other parents fetch the sha from origin on `git submodule update`.
 
 ## Handoff
 One block per repo, in landing order:
