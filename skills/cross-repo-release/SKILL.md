@@ -33,7 +33,7 @@ unpublished change. Expect exactly one error per new call site, such as
 
 ## Submodule pointers
 1. Edit a submodule through the [worktree](../worktree/SKILL.md) script's `--submodule <path>`,
-   for the one clone you edit only: it creates the branch there.
+   for the one clone you edit only: it creates the branch there, or continues it on a follow-up.
 2. Move the pointer in the parent worktree: `git add <path>` with the nested worktree in place,
    or, for an empty folder, `git update-index --cacheinfo 160000,<sha>,<path>` and recreate the
    empty folder afterwards.

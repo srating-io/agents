@@ -6,7 +6,8 @@ this file. Read only what the task in front of you needs.
 
 ## Always
 - Before editing any file, settle how the work is done: [plan](skills/plan/SKILL.md). The default
-  is a worktree on a branch cut from `master`.
+  is a worktree on a branch cut from `master`. Follow-up work continues that same branch; never
+  stack a new branch on an unmerged one.
 - Before reading or editing files in another repo, read that repo's `AGENTS.md` and what it points
   to, even mid-task. Its rules govern those files, and nothing loads them for you.
 - Branches stay local. Never push, force-push or merge into `master`; hand work off as a branch name.

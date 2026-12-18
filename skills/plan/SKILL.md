@@ -21,8 +21,8 @@ committed and what the user is handed. Ask once per task, and once per repo when
 
 | Choice | Where edits land | Commits | Hand off |
 | --- | --- | --- | --- |
-| 1. A worktree (default) | a new worktree on `<type>/<desc>` from local `master`: [worktree](../worktree/SKILL.md) | yes, [commit](../commit/SKILL.md) before finishing | the branch name; the worktree removed |
-| 2. A local branch | the current checkout, switched to a new `<type>/<desc>` from `master`: [branch](../branch/SKILL.md) | yes | the branch name; the checkout left on it |
+| 1. A worktree (default) | a new worktree on `<type>/<desc>` from local `master`, or on the unmerged branch a follow-up belongs to: [worktree](../worktree/SKILL.md) | yes, [commit](../commit/SKILL.md) before finishing | the branch name; the worktree removed |
+| 2. A local branch | the current checkout, switched to a new `<type>/<desc>` from `master`, or to the follow-up's branch: [branch](../branch/SKILL.md) | yes | the branch name; the checkout left on it |
 | 3. The current checkout | the files as they are, on whatever branch is checked out | **none** | the uncommitted diff, for the user to review and commit |
 
 ## Skip the question when
