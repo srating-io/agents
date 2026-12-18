@@ -1,6 +1,6 @@
 ---
 name: worktree
-description: Creates an isolated git worktree on a new local branch before any code is written, and removes it once the work is committed, using a script that handles setup and cleanup. Use when the plan skill chose a worktree, before the first file edit, and when finishing or handing off work.
+description: Creates an isolated git worktree on a new or continued local branch before any code is written, and removes it once the work is committed, using a script that handles setup and cleanup. Use when the plan skill chose a worktree, before the first file edit, and when finishing or handing off work.
 ---
 
 # Worktree
@@ -13,7 +13,9 @@ the path is `.agents/skills/worktree/scripts/worktree.mjs`.
 ## Create
 1. Pick the branch name: [branch](../branch/SKILL.md).
 2. `node .agents/skills/worktree/scripts/worktree.mjs add <type>/<desc>`
-   - bases on local `master` (`--base <branch>` only to continue unmerged local work)
+   - a new branch starts from local `master`; an existing one is continued, never stacked on
+   - when another checkout has that branch out, often the user reviewing it, the worktree starts
+     detached at its tip. Commit as usual; `remove` fast-forwards the branch to your commits
    - junctions each ignored `node_modules` and copies `.env*` and `configuration.*`
    - `--submodule <path>` when the change edits that submodule: it gets its own worktree on
      the same branch inside this one. Without it, submodule folders stay empty.
@@ -25,7 +27,8 @@ the path is `.agents/skills/worktree/scripts/worktree.mjs`.
 1. Commit everything: [commit](../commit/SKILL.md).
 2. Claude Code: `ExitWorktree` with `action: "keep"`. Never `remove`: it deletes the branch.
 3. From the main checkout: `node .agents/skills/worktree/scripts/worktree.mjs remove <branch>`.
-   It refuses while anything is uncommitted, removes nested worktrees and links safely, and keeps
+   It refuses while anything is uncommitted, fast-forwards a continued branch (with
+   `merge --ff-only` where it is checked out), removes nested worktrees and links safely, and keeps
    every branch.
 4. Report the branch name, per repo, for review.
 
@@ -38,7 +41,10 @@ is done or ready for review. `list` shows every worktree with its state.
 | uncommitted changes | commit them, or ask the user; never discard work to unlock |
 | still held | a shell or process has its cwd inside; move it out, rerun `remove` |
 | run this from the main checkout | `cd` to the repo root shown by `git worktree list` |
-| branch already exists | append `-2`, or continue that branch with `--base` |
+| `<dir>` already exists | a worktree for that branch is open; keep working in it |
+| moved since this worktree started | someone committed on the branch; `git rebase <branch>` in the worktree, rerun `remove` |
+| could not fast-forward | the checkout holding it has local edits to the same files; ask the user, never stash or discard them |
+| `--base` is gone | continue the branch by name instead of stacking a new one on it |
 
 ## Gotchas
 - Read `.agents/` from the main checkout. Inside a worktree it is an empty submodule folder.
