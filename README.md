@@ -21,9 +21,10 @@ Settle how the change is made first: [plan](skills/plan/SKILL.md).
    ```sh
    git rm -r .agents          # where tracked; delete the folder where it is not
    ```
-2. Add the submodule.
+2. Add the submodule, tracking `master` with its pointer ignored (see [Staying current](#staying-current)).
    ```sh
-   git submodule add <url> .agents
+   git submodule add -b master <url> .agents
+   git config -f .gitmodules submodule..agents.ignore all
    ```
 3. Replace the repo's `AGENTS.md` with the pointer. In `gui` and `srating.io-docs`, keep the
    `nextjs-agent-rules` block where it was, because `next dev` writes it back.
@@ -36,28 +37,42 @@ Settle how the change is made first: [plan](skills/plan/SKILL.md).
    1. Read `.agents/AGENTS.md`: the always-on rules, then a skill by task.
    2. Then `.agents/projects/<repo>/overview.md`: this repo's commands, layout and rules.
 
-   If `.agents/` is empty, run `git submodule update --init .agents`. Inside a worktree it is always
-   empty; read the main checkout's copy instead.
+   If `.agents/` is empty, run `git submodule update --init --remote .agents`.
    ```
    A repo with `.agents-local/` keeps its own commands, layout and rules in `AGENTS.md`, under a
    short pointer to `.agents/AGENTS.md`, and links its `.agents-local/` files there.
 4. Commit: `chore: mount shared agents submodule`.
 
-A fresh clone needs `git submodule update --init`. When a repo that mounts this is itself embedded
-as a submodule elsewhere, a second, empty copy appears under it there. Leave it empty; the outer
-repo's copy is the one in use.
+A fresh clone needs `git submodule update --init --remote .agents`; plain `--init` checks out the
+stale committed pointer. When a repo that mounts this is itself embedded as a submodule elsewhere,
+a second, empty copy appears under it there. Leave it empty; the outer repo's copy is the one in use.
+
+## Staying current
+Every repo's `.gitmodules` sets `branch = master` and `ignore = all`: the checkout follows master,
+and the committed pointer is never bumped, shown in `git status` or staged by `git add -A`.
+[`scripts/sync.mjs`](scripts/sync.mjs) does the following:
+
+```sh
+node scripts/sync.mjs <folder holding the repos>
+```
+- fetches once per clone and fast-forwards every `.agents` checkout, nested submodules' and
+  worktrees' included, to `origin/master`. A checkout on another branch, with local changes or
+  with unpushed commits is skipped and reported, never moved.
+- inits `.agents` in a top-level repo that never did, and mounts it into worktrees left empty.
+- sets `submodule..agents.ignore all` in each repo's local config, for branches cut before
+  `.gitmodules` said so.
+- prints nothing when nothing changed, and does nothing offline.
+
+Run it from a Claude Code `SessionStart` hook in `~/.claude/settings.json`, so every session starts
+current. `worktree.mjs add` mounts `.agents` in new worktrees as a detached worktree of the main
+checkout's copy; `remove` takes it away.
 
 This repo is public. Docs about a private repo live in that repo's `.agents-local/`, and nothing
 here names one.
 
 ## Changing a rule, a doc or a skill
 1. Edit here, on a branch in a worktree, and hand the branch off for review.
-2. Once it is merged and pushed, move the pointer in each repo that mounts it:
-   ```sh
-   git submodule update --remote .agents
-   git commit -m "chore: bump agents" .agents
-   ```
-A pointer may only name a commit that is already pushed, or nobody else can fetch it.
+2. Once it is merged and pushed, every repo picks it up on the next sync. No pointer commits.
 
 Project docs describe code that lives in another repo, so a code change that makes one wrong needs
 a branch here as well.
