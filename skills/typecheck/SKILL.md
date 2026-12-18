@@ -17,7 +17,8 @@ node <main checkout>/.agents/skills/typecheck/scripts/typecheck.mjs
 - exit 0: nothing new. exit 1: the printed errors are yours; fix them. exit 2: it could not run.
 - `--base <branch>` compares with a base other than local `master`.
 - `--no-baseline` lists every error in the changed files instead.
-- Inside a worktree, `.agents/` is empty: use the main checkout's copy of the script.
+- A worktree made before `.agents/` was mounted in worktrees may have it empty: use the main
+  checkout's copy of the script.
 
 ## What it handles
 | Repo | Compiler | Config |

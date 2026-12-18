@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 export const TYPES = ['feat', 'fix', 'perf', 'refactor', 'style', 'test', 'docs', 'chore', 'build', 'ci', 'revert'];
 const CONFIG_FILE = /^(\.env(\..+)?|configuration\.(ts|js|py|json))$/;
 const NEXT_MARKER = 'nextjs-agent-rules';
+const AGENTS = '.agents';
 // lives in the worktree's own git dir, so git deletes it with the worktree
 const CONTINUES_FILE = 'srating-continues-branch';
 
@@ -113,10 +114,21 @@ export function land(repo, dir) {
   return `fast-forwarded ${branch} by ${count} commit(s)${holder ? ` in ${holder.path}` : ''}`;
 }
 
-function submodulePaths(dir) {
+export function submodulePaths(dir) {
   const file = path.join(dir, '.gitmodules');
   if (!fs.existsSync(file)) return [];
   return [...fs.readFileSync(file, 'utf8').matchAll(/^\s*path\s*=\s*(.+?)\s*$/gm)].map((m) => m[1]);
+}
+
+// A worktree's submodules start empty, so .agents becomes a detached worktree of the main checkout's
+// copy. Not a junction: git resolves the submodule's relative gitdir without following it and fails.
+export function mountAgents(root, dir) {
+  const from = path.join(root, AGENTS);
+  const to = path.join(dir, AGENTS);
+  if (!submodulePaths(dir).includes(AGENTS) || !fs.existsSync(path.join(from, '.git'))) return false;
+  if (fs.existsSync(to) && (fs.lstatSync(to).isSymbolicLink() || fs.readdirSync(to).length)) return false;
+  const at = tryGit(from, ['rev-parse', '--verify', '--quiet', 'origin/master']).out || 'HEAD';
+  return tryGit(from, ['worktree', 'add', '--quiet', '--detach', to, at]).ok;
 }
 
 // Gives a fresh worktree what it cannot get from git: dependencies and gitignored config.
@@ -250,7 +262,7 @@ export function add(cwd, branch, { submodules = [], setup = true } = {}) {
   }
 
   const { continued, holder } = addOn(root, dir, branch);
-  const report = { path: dir, branch, continued, holder, base: git(dir, ['log', '--oneline', '-1']), linked: [], copied: [], submodules: [] };
+  const report = { path: dir, branch, continued, holder, base: git(dir, ['log', '--oneline', '-1']), linked: [], copied: [], submodules: [], agents: [] };
   if (setup) Object.assign(report, setupWorktree(root, dir));
   for (const sub of submodules) {
     const subDir = path.join(dir, sub);
@@ -261,6 +273,10 @@ export function add(cwd, branch, { submodules = [], setup = true } = {}) {
       report.linked.push(...done.linked.map((p) => `${sub}/${p}`));
       report.copied.push(...done.copied.map((p) => `${sub}/${p}`));
     }
+  }
+  // after the submodule worktrees, so an explicit --submodule .agents keeps its branch
+  for (const [src, dst] of [[root, dir], ...submodules.map((sub) => [path.join(root, sub), path.join(dir, sub)])]) {
+    if (mountAgents(src, dst)) report.agents.push(path.relative(dir, path.join(dst, AGENTS)).replace(/\\/g, '/'));
   }
   return report;
 }
@@ -342,6 +358,7 @@ function main(argv) {
     if (r.linked.length) console.log(`linked  ${r.linked.join(', ')}`);
     if (r.copied.length) console.log(`copied  ${r.copied.join(', ')}`);
     if (r.submodules.length) console.log(`nested  ${r.submodules.join(', ')} on the same branch`);
+    if (r.agents.length) console.log(`agents  ${r.agents.join(', ')} at origin/master`);
     if (r.holder) console.log(`note    commit freely; ${r.branch} only moves when remove fast-forwards it`);
     console.log(`next    Claude Code: EnterWorktree with path ${r.path}; other agents: work in that folder`);
   } else if (command === 'remove') {
