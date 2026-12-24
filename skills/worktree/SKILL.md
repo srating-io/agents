@@ -17,8 +17,10 @@ the path is `.agents/skills/worktree/scripts/worktree.mjs`.
    - when another checkout has that branch out, often the user reviewing it, the worktree starts
      detached at its tip. Commit as usual; `remove` fast-forwards the branch to your commits
    - junctions each ignored `node_modules` and copies `.env*` and `configuration.*`
-   - `--submodule <path>` when the change edits that submodule: it gets its own worktree on
-     the same branch inside this one. Without it, submodule folders stay empty.
+   - `--submodule <path>` only when the change edits this repo and that submodule: it gets its own
+     worktree on the same branch inside this one. Without it, submodule folders stay empty.
+   - a change to the submodule alone: run `add` from the submodule's own checkout instead, so this
+     repo gets no branch. The submodule may not mount `.agents`; call the script by absolute path.
 3. Claude Code: `EnterWorktree` with the printed path. Do not use `EnterWorktree` to create
    one: it branches from the stale `origin/master` and names the branch itself.
    Other agents: work in the printed folder.
