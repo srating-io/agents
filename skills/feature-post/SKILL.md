@@ -34,7 +34,8 @@ Never for fixes, refactors, perf, internal tooling, agents docs, schema-only cha
    - **Full post**, 40 to 70 lines: an opening that says why it exists, `## What's there` as a list,
      `## An example` with one real game, team or player and a srating.io link, and
      `## How it's worked out` with the method and its caveats.
-6. Show the draft, apply the user's edits, then commit `docs(blog): <slug> post`
+6. Add an image only if it earns its place: [Images](#images).
+7. Show the draft, apply the user's edits, then commit `docs(blog): <slug> post`
    ([commit](../commit/SKILL.md)), remove the worktree and hand off the branch.
 
 ## Voice
@@ -44,11 +45,23 @@ Never for fixes, refactors, perf, internal tooling, agents docs, schema-only cha
 - Every number and example comes from real data on the site or the public API. Never invent one,
   and drop a sentence rather than guess.
 
+## Images
+Posts stay mostly text. Use one image at most, and none unless the post describes something the
+reader has to see, such as a map, a bracket or a hidden detail row. It never replaces text.
+- Save it as `public/static/images/blog/<slug>/<name>.webp` and put it on its own line, with real
+  alt text and a one-line caption: `![alt](/static/images/blog/<slug>/<name>.webp "caption")`.
+- Crop to the part that matters and check it at phone width. Aim for under 150 KB; convert with
+  `sharp`, already in gui's `node_modules`.
+- Default to a still. Animate, as a looping WebP under 1 MB, only to show an interaction.
+- Capture signed out where possible: no names, picks or account details, and the OpenStreetMap
+  map with its credit. Its numbers must match the post, or the caption gives its date.
+
 ## Never
 - Push, publish or deploy the post. It ships with the next gui release.
 - Edit or delete an existing post unless asked.
 
 ## Gotchas
+- A `)` in an image caption ends the image there and spills the rest into the post.
 - Posts sort by `date` as a string, so keep the full ISO form with the time and `Z`.
 - Every file in `blog/` is listed as a post, so keep drafts, notes and images out of it.
 - The post cannot link to a page that ships in the same release until that release is live. Say
