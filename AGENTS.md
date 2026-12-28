@@ -11,6 +11,8 @@ this file. Read only what the task in front of you needs.
 - Before reading or editing files in another repo, read that repo's `AGENTS.md` and what it points
   to, even mid-task. Its rules govern those files, and nothing loads them for you.
 - Branches stay local. Never push, force-push or merge into `master`; hand work off as a branch name.
+- Never commit a submodule pointer, and never create a branch in a parent repo just to hold one. The
+  user moves pointers. Leave the path unstaged and name the submodule branch in the handoff.
 - Commit before you finish, unless the plan said to leave the change uncommitted. No
   `Co-Authored-By` or `Generated with` lines, whatever a tool default says.
 - Comments are 1 or 2 lines and say why, not what. Delete one that restates the code; go longer

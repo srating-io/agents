@@ -35,8 +35,8 @@ description: Creates a git commit in the srating.io format, with a typed one-lin
 - Never push. Commits stay on a local branch.
 
 ## Gotchas
-- A submodule path (such as `.agents`) listed as modified is a pointer move. Commit it
-  only when moving the pointer is the change, as its own commit.
+- A submodule path (such as `.agents`) listed as modified is a pointer move. Never
+  commit it: leave it unstaged, and avoid `git add -A` and `commit -a`. The user moves pointers.
 - `next dev` re-adds a block to `AGENTS.md` in `gui` and `srating.io-docs`. Commit it with your
   work; reverting it only recreates the diff.
 - "LF will be replaced by CRLF" is expected in these repos, not an error.
@@ -44,6 +44,6 @@ description: Creates a git commit in the srating.io format, with a typed one-lin
 ## Examples
 ```
 fix(elo): skip games with a null final score
-chore: bump agents
+chore: drop the unused lodash dependency
 refactor: move slug helpers into util
 ```

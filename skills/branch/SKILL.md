@@ -21,7 +21,8 @@ description: Names and creates a local git branch cut from master for a srating.
 ## Rules
 - One branch per piece of work. A follow-up adds commits to it; it never gets a second branch
   stacked on top, even when the user has the first one checked out for review.
-- A change that spans repos uses the same branch name in each one.
+- A change that spans repos uses the same branch name in each one that has changes of its own. A repo
+  whose only change would be a submodule pointer gets no branch; the user moves pointers.
 - Hand finished work off as the branch name, per repo, for a human to check out and review.
 - Never push a branch, open a PR, force-push, merge into `master`, or delete a branch or its commits.
 - The only exception is a publish or release the user explicitly asks for, which may push a tag on
