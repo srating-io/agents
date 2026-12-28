@@ -34,7 +34,7 @@ Never for fixes, refactors, perf, internal tooling, agents docs, schema-only cha
    - **Full post**, 40 to 70 lines: an opening that says why it exists, `## What's there` as a list,
      `## An example` with one real game, team or player and a srating.io link, and
      `## How it's worked out` with the method and its caveats.
-6. Add an image only if it earns its place: [Images](#images).
+6. Add images only where they earn their place: [Images](#images).
 7. Show the draft, apply the user's edits, then commit `docs(blog): <slug> post`
    ([commit](../commit/SKILL.md)), remove the worktree and hand off the branch.
 
@@ -46,8 +46,9 @@ Never for fixes, refactors, perf, internal tooling, agents docs, schema-only cha
   and drop a sentence rather than guess.
 
 ## Images
-Posts stay mostly text. Use one image at most, and none unless the post describes something the
-reader has to see, such as a map, a bracket or a hidden detail row. It never replaces text.
+Posts stay mostly text. Add an image only for something the reader has to see, such as a map, a
+table or a hidden detail row. Match the count to the feature: usually one, 2 or 3 for a big one such
+as a new page. An image never replaces text, or splits two paragraphs that lean on each other.
 - Save it as `public/static/images/blog/<slug>/<name>.webp` and put it on its own line, with real
   alt text and a one-line caption: `![alt](/static/images/blog/<slug>/<name>.webp "caption")`.
 - Crop to the part that matters and check it at phone width. Aim for under 150 KB; convert with
